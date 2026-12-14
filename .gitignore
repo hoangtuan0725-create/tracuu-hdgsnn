@@ -1,0 +1,6 @@
+# Sinh tự động bởi TraCuu/build_db.py (GitHub Actions chạy lại mỗi lần đẩy lên)
+TraCuu/data.js
+TraCuu/*.sqlite
+TraCuu/*.csv
+_site/
+__pycache__/

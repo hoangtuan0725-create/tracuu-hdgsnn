@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="vi" data-type="software" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="description" content="Tra cứu nhanh tạp chí trong Danh mục tạp chí khoa học được tính điểm năm 2025 của 28 Hội đồng Giáo sư ngành, liên ngành.">
+<title>Tra cứu HĐGSNN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+/* Hệ thống thiết kế theo tasteskill (system.md): một hệ token, một accent, nền trung tính. */
+:root{
+  --ink:#1d1b18; --ink-2:#3b3833; --muted:#6b665e; --line:rgba(29,27,24,.13); --line-2:rgba(29,27,24,.22);
+  --g-main:#faf9f7; --g-alt:#f2f0ec; --surface:#ffffff;
+  --action:#1f4fae; --action-ink:#ffffff; --action-soft:rgba(31,79,174,.09);
+  --good:#1c6b3a; --mid:#8a5a00; --low:#6b665e;
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;
+  --r-sm:8px;--r-md:12px;--r-lg:20px;--r-btn:8px;
+  --t-h1:clamp(30px, 2.4vw + 14px, 48px); --t-lead:18px; --t-body:16px; --t-small:14px; --t-label:13px;
+  --nav:64px; --gut:clamp(16px, 4vw, 48px);
+  --ease:cubic-bezier(.2,.8,.2,1); --ease-enter:cubic-bezier(.22,1,.36,1);
+  --m-in:150ms; --m-out:120ms; --m-press:90ms;
+  --font:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#eeebe6; --ink-2:#d6d2cb; --muted:#a39e95; --line:rgba(238,235,230,.12); --line-2:rgba(238,235,230,.22);
+  --g-main:#151412; --g-alt:#1c1b18; --surface:#1f1e1b;
+  --action:#8fb0f0; --action-ink:#10131a; --action-soft:rgba(143,176,240,.12);
+  --good:#6fcf8f; --mid:#e0b04a; --low:#a39e95; color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--g-main);color:var(--ink);font:400 var(--t-body)/1.6 var(--font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:var(--gut);top:12px;z-index:20;background:var(--surface);padding:var(--s-2) var(--s-3);border-radius:var(--r-sm)}
+:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+
+/* Header cố định, nền đặc, hairline */
+header.nav{position:fixed;inset:0 0 auto 0;height:var(--nav);background:var(--g-main);border-bottom:1px solid var(--line);z-index:10}
+header.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4)}
+.brand{display:flex;align-items:center;gap:var(--s-3);font-weight:500;font-size:17px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.mark{width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--g-main);display:grid;place-items:center;font:600 14px/1 var(--font)}
+.nav-meta{font-size:var(--t-small);color:var(--muted)}
+
+/* Hero: tên công cụ + ô tìm */
+.hero{padding:calc(var(--nav) + var(--s-8)) 0 var(--s-6)}
+.hero.compact{padding:calc(var(--nav) + var(--s-5)) 0 var(--s-4)}
+.hero h1{font-size:var(--t-h1);font-weight:500;letter-spacing:-.03em;line-height:1.12;margin:0 0 var(--s-3);max-width:20ch}
+.hero .fact{font-size:var(--t-lead);color:var(--muted);margin:0 0 var(--s-6);max-width:62ch}
+.hero.compact h1,.hero.compact .fact{display:none}
+.searchrow{display:grid;grid-template-columns:1fr auto;gap:var(--s-3);align-items:start}
+.qbox{position:relative}
+.field{position:relative}
+.field svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+#q{width:100%;height:60px;font:400 18px var(--font);padding:0 var(--s-5) 0 52px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);outline:none;transition:border-color var(--m-in) var(--ease),box-shadow var(--m-in) var(--ease)}
+#q::placeholder{color:var(--muted)}
+#q:focus{border-color:var(--action);box-shadow:0 0 0 3px var(--action-soft)}
+.select{height:60px;font:400 var(--t-body) var(--font);padding:0 var(--s-4);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);max-width:340px;cursor:pointer}
+.opts{display:flex;gap:var(--s-5);align-items:center;margin-top:var(--s-3);flex-wrap:wrap;font-size:var(--t-small);color:var(--muted)}
+.opts .select{height:40px;padding:0 var(--s-3);font-size:var(--t-small);border-radius:var(--r-sm)}
+.opts label{display:flex;gap:var(--s-2);align-items:center}
+kbd{font:500 12.5px var(--mono);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink-2)}
+
+/* Gợi ý dưới ô tìm */
+#sugg{position:absolute;left:0;right:0;top:calc(100% + var(--s-2));background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-md);box-shadow:0 18px 48px rgba(20,18,15,.14);max-height:min(62vh,560px);overflow-y:auto;display:none;z-index:15;
+  opacity:0;transform:translateY(-6px);transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
+#sugg.open{display:block;opacity:1;transform:none}
+.sghead{position:sticky;top:0;background:var(--surface);padding:var(--s-2) var(--s-4);font-size:var(--t-label);font-weight:500;color:var(--muted);border-bottom:1px solid var(--line)}
+.sg{display:grid;grid-template-columns:28px 1fr auto;gap:var(--s-3);align-items:start;padding:var(--s-3) var(--s-4);border-top:1px solid var(--line);cursor:pointer;transition:background var(--m-out) var(--ease)}
+.sghead + .sg{border-top:0}
+.sg:hover,.sg.act{background:var(--action-soft);transition-duration:var(--m-in)}
+.sg .rk{font:500 var(--t-label)/1.9 var(--mono);color:var(--muted);text-align:right}
+.sg .nm{font-weight:500;line-height:1.4}
+.sg .mt{font-size:var(--t-small);color:var(--muted);margin-top:2px}
+.sg .pt{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s-1)}
+.sg .pt .pts{font:500 var(--t-label) var(--mono);color:var(--ink-2);white-space:nowrap}
+
+main{padding:0 0 var(--s-9)}
+#status{font-size:var(--t-small);color:var(--muted);margin:0 0 var(--s-4)}
+
+/* Thẻ & bảng: một kiểu thẻ, một bán kính */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-bottom:var(--s-5)}
+.ch{padding:var(--s-5);border-bottom:1px solid var(--line)}
+.ch .title{font-size:20px;font-weight:500;letter-spacing:-.01em;line-height:1.35;margin:0}
+.ch .meta{font-size:var(--t-small);color:var(--muted);margin-top:var(--s-1)}
+details{margin-top:var(--s-3);font-size:var(--t-small)}
+details summary{cursor:pointer;color:var(--action);font-weight:500;list-style:none;display:inline-flex;gap:var(--s-2);align-items:center}
+details summary::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform var(--m-in) var(--ease)}
+details[open] summary::before{transform:rotate(45deg)}
+details ul{margin:var(--s-2) 0 0;padding-left:var(--s-5);color:var(--ink-2);line-height:1.65}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:var(--s-3) var(--s-4);border-top:1px solid var(--line)}
+.tbl th{font-size:var(--t-label);font-weight:500;color:var(--muted);background:var(--g-alt);border-top:0;white-space:nowrap}
+.tbl td{font-size:var(--t-small);color:var(--ink-2)}
+.tbl tbody tr.click{cursor:pointer;transition:background var(--m-out) var(--ease)}
+.tbl tbody tr.click:hover{background:var(--action-soft);transition-duration:var(--m-in)}
+.tbl td.rk{font:500 var(--t-label) var(--mono);color:var(--muted)}
+.tbl td.name{font-size:var(--t-body);font-weight:500;color:var(--ink);min-width:240px;line-height:1.45}
+.tbl td.score{white-space:pre-line;min-width:130px;color:var(--ink)}
+.tbl td.issn{white-space:pre-line;font-family:var(--mono);font-size:var(--t-label);min-width:110px}
+.tbl td.hd{min-width:170px}
+.sec{font-size:var(--t-label);color:var(--muted);font-weight:400;margin-top:2px}
+.other{font-size:var(--t-label);color:var(--muted);margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-label);font-weight:500;white-space:nowrap;color:var(--ink-2)}
+.badge i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.b-good i{background:var(--good)}.b-mid i{background:var(--mid)}.b-low i{background:var(--low)}
+/* Nhấn bằng tương phản, không tô màu nền */
+mark{background:none;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--action)}
+a{color:var(--action);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size var(--m-out) var(--ease)}
+a:hover{background-size:100% 1px;transition-duration:var(--m-in)}
+.empty{border:1px dashed var(--line-2);border-radius:var(--r-lg);padding:var(--s-7) var(--s-5);text-align:center;color:var(--muted);font-size:var(--t-body)}
+.empty b{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s-2);justify-content:center;margin-top:var(--s-4)}
+
+/* Một kiểu nút */
+.btn{font:500 var(--t-small) var(--font);height:44px;padding:0 var(--s-4);border-radius:var(--r-btn);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  transition:transform var(--m-out) var(--ease),background var(--m-out) var(--ease),border-color var(--m-out) var(--ease)}
+@media (hover:hover){.btn:hover{transform:translateY(-1px);border-color:var(--ink-2);transition-duration:var(--m-in)}}
+.btn:active{transform:translateY(1px) scale(.985);transition-duration:var(--m-press)}
+.back{margin-bottom:var(--s-4)}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:var(--s-2) var(--s-5);padding:var(--s-5);margin:0}
+.kv dt{font-size:var(--t-label);font-weight:500;color:var(--muted);padding-top:2px}
+.kv dd{margin:0;white-space:pre-line;color:var(--ink-2)}
+.kv dd.big{font-size:18px;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+.kv dd.pts{font-weight:500;color:var(--ink)}
+.kv dd.mono{font-family:var(--mono);font-size:var(--t-small)}
+.detail-intro{font-size:var(--t-body);color:var(--muted);margin:0 0 var(--s-4)}
+.detail-intro b{color:var(--ink);font-weight:500}
+.card.lift{transition:transform 180ms var(--ease),border-color 180ms var(--ease)}
+
+/* Vào trang một lần */
+@media (prefers-reduced-motion:no-preference){
+  .enter{animation:rise 700ms var(--ease-enter) both}
+  .enter.d1{animation-delay:80ms}.enter.d2{animation-delay:160ms}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media (max-width:760px){
+  :root{--nav:56px}
+  .nav-meta{display:none}
+  .hero{padding-top:calc(var(--nav) + var(--s-6))}
+  .searchrow{grid-template-columns:1fr}
+  .select{max-width:none;width:100%;height:52px}
+  #q{height:56px}
+  .sg{grid-template-columns:1fr auto}.sg .rk{display:none}
+  .tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border-top:1px solid var(--line);padding:var(--s-2) 0}.tbl td{border:0;padding:var(--s-1) var(--s-4)}
+  .tbl td.rk{display:none}
+  .tbl td[data-l]:not(.name)::before{content:attr(data-l) " · ";color:var(--muted);font-size:var(--t-label)}
+  .kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:var(--s-3)}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="skip-link" href="#top">Bỏ qua, tới nội dung</a>
+  <a class="brand" href="./"><span class="mark">GS</span>Tra cứu HĐGSNN</a>
+  <span class="nav-meta">Quyết định 26/QĐ-HĐGSNN ngày 11/7/2025</span>
+</div></header>
+
+<main id="top">
+  <section class="hero" id="hero"><div class="wrap">
+    <h1 class="enter">Tạp chí này được Hội đồng nào tính điểm năm 2025?</h1>
+    <p class="fact enter d1" id="dbinfo"></p>
+    <div class="enter d2">
+      <div class="searchrow">
+        <div class="qbox">
+          <div class="field">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" aria-label="Tên tạp chí hoặc ISSN" placeholder="Dán hoặc gõ tên tạp chí, ISSN…" autofocus autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sugg">
+          </div>
+          <div id="sugg" role="listbox" aria-label="Gợi ý"></div>
+        </div>
+        <select id="council" class="select" aria-label="Lọc theo Hội đồng"><option value="">Tất cả 28 Hội đồng</option></select>
+      </div>
+      <div class="opts">
+        <label for="thr">Mức khớp tối thiểu
+          <select id="thr" class="select"><option value="0.75">Chặt, từ 75%</option><option value="0.5" selected>Vừa, từ 50%</option><option value="0.35">Rộng, từ 35%</option></select></label>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> chọn gợi ý · <kbd>Enter</kbd> xem chi tiết · <kbd>Esc</kbd> đóng</span>
+      </div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <p id="status" role="status"></p>
+    <div id="out"></div>
+  </div></section>
+</main>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const D = window.HDGS_DATA, C = D.councils;
+// row: [council_no, page, section, tt, name, issn, type, publisher, score, other]
+const norm = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[đĐ]/g,"d").toLowerCase()
+  .replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim();
+const stripPrefix = s => s.replace(/^(tap chi|journal of the|journal of|journal|the)\s+/,"");
+const digits = s => (s||"").toUpperCase().replace(/[^0-9X]/g,"");
+const GENERAL = /^(cac |bao cao|bai bao|sach |tap chi khoa hoc quoc te khac|tap chi quoc te|ky yeu|hoi nghi)/;
+function trigrams(s){ const g=new Map(), p="  "+s+" "; for(let k=0;k<p.length-2;k++){const t=p.substr(k,3); g.set(t,(g.get(t)||0)+1);} return g; }
+
+const rows = D.rows.map((r,i) => {
+  const n = norm(r[4]), ns = stripPrefix(n);
+  const issns = ((r[5]||"").toUpperCase().match(/\d{4}\s*[-–]?\s*\d{3}[\dX]|\b\d{5,8}X?\b/g)||[]).map(digits).map(x=>x.replace(/^0+/,""));
+  return {i, c:r[0], page:r[1], section:r[2], tt:r[3], name:r[4], issn:r[5], type:r[6], pub:r[7], score:r[8], other:r[9],
+          n, ns, toks:new Set(ns.split(" ").filter(Boolean)), tri:trigrams(ns), issns, general: !r[5] && GENERAL.test(n)};
+});
+const df = new Map(); rows.forEach(r => r.toks.forEach(t => df.set(t,(df.get(t)||0)+1)));
+const N = rows.length, idf = t => Math.log(1 + N/((df.get(t)||0)+1));
+function triDice(a,b){ let inter=0,na=0,nb=0; a.forEach((v,k)=>{na+=v; if(b.has(k)) inter+=Math.min(v,b.get(k));}); b.forEach(v=>nb+=v); return na+nb? 2*inter/(na+nb):0; }
+function tokScore(qt, rt){ let inter=0,qa=0,ra=0; qt.forEach(t=>{const w=idf(t); qa+=w; if(rt.has(t)) inter+=w;}); rt.forEach(t=>ra+=idf(t)); return qa+ra? 2*inter/(qa+ra):0; }
+function prefixBonus(qq, rs){ const last = qq.split(" ").pop(); return last.length>=3 && (" "+rs).includes(" "+last) ? 1 : 0; }
+const wordContains = (hay, needle) => (" "+hay+" ").includes(" "+needle+" ");
+
+function match(q){
+  const qIssn = (q.toUpperCase().match(/\d{4}\s*[-–]\s*\d{3}[\dX]|\b\d{7}[\dX]\b/g)||[]).map(digits).map(x=>x.replace(/^0+/,""));
+  const textQ = norm(q.replace(/\d{4}\s*[-–]\s*\d{3}[\dXx]/g," ")), qq = stripPrefix(textQ);
+  const qt = new Set(qq.split(" ").filter(Boolean)), qtri = trigrams(qq);
+  const res = [];
+  for (const r of rows){
+    if (!r.n || r.general) continue;
+    let s = 0, why = "";
+    if (qIssn.length && r.issns.some(x => qIssn.includes(x))) { s = 1; why = "Trùng ISSN"; }
+    if (qt.size && s < 1){
+      const rs = r.ns;
+      if (rs === qq) { s = 1; why = "Trùng tên"; }
+      else {
+        let sc = 0.55*tokScore(qt, r.toks) + 0.45*triDice(qtri, r.tri);
+        if (qq.length >= 3 && (" "+rs+" ").includes(" "+qq)) sc = Math.max(sc, 0.62 + 0.36*qq.length/rs.length);
+        else if (rs.length >= 8 && r.toks.size >= 2 && wordContains(qq, rs)) sc = Math.max(sc, 0.62 + 0.36*rs.length/qq.length);
+        sc += 0.03*prefixBonus(qq, rs);
+        if (sc > s) s = Math.min(sc, 0.99);
+      }
+    }
+    if (s > 0) res.push({r, s, why});
+  }
+  return res.sort((a,b)=> b.s-a.s || a.r.name.length-b.r.name.length);
+}
+
+const esc = s => (s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function highlight(text, q){
+  const qt = norm(q).split(" ").filter(t=>t.length>1);
+  if(!qt.length) return esc(text);
+  return text.split(/(\s+)/).map(w => { const nw = norm(w); return nw && qt.some(t => nw===t || (t.length>=3 && nw.startsWith(t))) ? "<mark>"+esc(w)+"</mark>" : esc(w); }).join("");
+}
+const pdfLink = (c, page) => C[c].pdf ? `<a href="../${encodeURIComponent(C[c].pdf)}#page=${page}" target="_blank" rel="noopener" title="Mở PDF gốc đúng trang" onclick="event.stopPropagation()">Trang ${page}</a>` : `Trang ${page}`;
+const badge = s => { const p=Math.round(s*100); const cls = s>=0.85?"b-good":s>=0.6?"b-mid":"b-low"; const lbl = s>=0.999?"Khớp":s>=0.85?"Rất gần":s>=0.6?"Gần đúng":"Có thể"; return `<span class="badge ${cls}"><i></i>${lbl} ${p}%</span>`; };
+const shortC = no => `HĐ ${no} · ${C[no].council.replace(/^(HỘI ĐỒNG GIÁO SƯ (LIÊN )?NGÀNH|HỘI ĐỒNG (LIÊN )?NGÀNH|HĐGS (LIÊN )?NGÀNH)\s*/i,"").toLowerCase().replace(/(^|[\-–/]\s*)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/việt nam/g,"Việt Nam")}`;
+const lastScore = s => (s||"").split("; ").pop();
+const head = `<thead><tr><th>#</th><th>Khớp</th><th>Tên tạp chí</th><th>Hội đồng</th><th>ISSN</th><th>Cơ quan xuất bản</th><th>Điểm</th><th>Nguồn</th></tr></thead>`;
+function rowHtml(r, q, s, why, k){
+  return `<tr class="click" data-i="${r.i}" tabindex="0">
+    <td class="rk">${k}</td>
+    <td data-l="Khớp">${s!=null?badge(s):""}${why?`<div class="other">${why}</div>`:""}</td>
+    <td class="name" data-l="Tên">${highlight(r.name,q)}<div class="sec">${esc(r.section)}${r.tt?` · TT ${esc(r.tt)}`:""}${r.type?` · ${esc(r.type)}`:""}</div>${r.other?`<div class="other">${esc(r.other)}</div>`:""}</td>
+    <td class="hd" data-l="Hội đồng">${esc(shortC(r.c))}</td>
+    <td class="issn" data-l="ISSN">${esc((r.issn||"").replace(/; /g,"\n"))}</td>
+    <td data-l="Cơ quan xuất bản">${esc(r.pub)}</td>
+    <td class="score" data-l="Điểm">${esc((r.score||"").replace(/; /g,"\n"))}</td>
+    <td data-l="Nguồn">${pdfLink(r.c, r.page)}</td></tr>`;
+}
+
+const $ = id => document.getElementById(id);
+Object.keys(C).map(Number).sort((a,b)=>a-b).forEach(no => $("council").insertAdjacentHTML("beforeend", `<option value="${no}">${esc(shortC(no))}</option>`));
+$("dbinfo").textContent = `Dán tên tạp chí hoặc ISSN để xem ngay Hội đồng, mức điểm và trang gốc. ${rows.length.toLocaleString("vi")} dòng danh mục từ ${Object.keys(C).length} Hội đồng Giáo sư ngành, liên ngành, chép từ bản scan Quyết định 26/QĐ-HĐGSNN.`;
+
+let current = [], act = -1;
+function search(){
+  const q = $("q").value.trim(), cf = $("council").value, thr = +$("thr").value;
+  current = q ? match(q).filter(x => x.s >= thr && (!cf || String(x.r.c)===cf)) : [];
+  $("hero").classList.toggle("compact", !!q || !!cf);
+  return q;
+}
+
+/* Gợi ý dưới ô tìm kiếm */
+function openSugg(on){ $("sugg").classList.toggle("open", on); $("q").setAttribute("aria-expanded", on); }
+function renderSugg(q){
+  const box = $("sugg"); act = -1;
+  if (!q){ openSugg(false); return; }
+  if (!current.length){ box.innerHTML = `<div class="sghead">Chưa có tạp chí nào khớp. Thử mức khớp “Rộng” hoặc gõ ISSN.</div>`; openSugg(true); return; }
+  const list = current.slice(0, 50);
+  box.innerHTML = `<div class="sghead">${current.length} kết quả, xếp từ khớp nhất</div>` + list.map((x,k) => `
+    <div class="sg" data-k="${k}" role="option" id="sg${k}">
+      <div class="rk">${k+1}</div>
+      <div><div class="nm">${highlight(x.r.name,q)}</div>
+        <div class="mt">${esc(shortC(x.r.c))}${x.r.issn?` · ${esc(x.r.issn)}`:""}</div></div>
+      <div class="pt">${badge(x.s)}${x.r.score?`<span class="pts">${esc(lastScore(x.r.score))}</span>`:""}</div>
+    </div>`).join("");
+  openSugg(true);
+}
+function setAct(k){
+  const items = [...$("sugg").querySelectorAll(".sg")]; if(!items.length) return;
+  act = (k + items.length) % items.length;
+  items.forEach((el,j)=>el.classList.toggle("act", j===act));
+  $("q").setAttribute("aria-activedescendant", items[act].id);
+  items[act].scrollIntoView({block:"nearest"});
+}
+
+/* Danh sách đầy đủ, xếp giảm dần */
+function renderList(q){
+  const out = $("out"), cf = $("council").value;
+  if (!q){
+    if (cf){
+      const list = rows.filter(r=>String(r.c)===cf);
+      $("status").textContent = `Toàn bộ danh mục của Hội đồng ${cf}: ${list.length} dòng. Bấm một dòng để xem chi tiết.`;
+      out.innerHTML = `<div class="card">${councilHead(cf)}<div style="overflow-x:auto"><table class="tbl">${head}<tbody>${list.map((r,k)=>rowHtml(r,"",null,"",k+1)).join("")}</tbody></table></div></div>`;
+    } else {
+      $("status").textContent = "";
+      const ex = ["Khoa học Kỹ thuật Thủy lợi và Môi trường","Kinh tế và Phát triển","1859-3941","Acta Mathematica Vietnamica"];
+      out.innerHTML = `<div class="empty"><b>Không cần gõ chính xác.</b> Bỏ qua dấu, hoa thường, chữ “Tạp chí…”, “Journal of…”; gõ thiếu vẫn ra.<br>Chọn một Hội đồng mà để trống ô tìm để xem toàn bộ danh mục của Hội đồng đó.
+        <div class="chips">${ex.map(e=>`<button class="btn" data-ex="${esc(e)}">${esc(e)}</button>`).join("")}</div></div>`;
+    }
+    return;
+  }
+  if (!current.length){ $("status").textContent=""; out.innerHTML = `<div class="empty">Không tìm thấy tạp chí khớp. Thử hạ mức khớp, hoặc tra bằng ISSN.</div>`; return; }
+  const list = current.slice(0, 300);
+  $("status").textContent = `${current.length} dòng khớp${current.length>300?", hiện 300 dòng đầu":""}, xếp từ khớp nhất. Bấm một dòng để xem đủ thông tin Hội đồng.`;
+  out.innerHTML = `<div class="card"><div style="overflow-x:auto"><table class="tbl">${head}<tbody>${list.map((x,k)=>rowHtml(x.r,q,x.s,x.why,k+1)).join("")}</tbody></table></div></div>`;
+}
+
+/* Chi tiết 1 tạp chí */
+function councilHead(no){
+  const c = C[no];
+  const spec = c.specializations?.length ? `<details><summary>Các chuyên ngành (${c.specializations.length})</summary><ul>${c.specializations.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>` : "";
+  const notes = c.notes?.length ? `<details><summary>Ghi chú của Hội đồng</summary><ul>${c.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>` : "";
+  const gen = rows.filter(r => r.c==no && r.general);
+  const genHtml = gen.length ? `<details><summary>Quy định chung: SCI, Scopus, hội nghị, tạp chí quốc tế khác</summary><ul>${gen.map(r=>`<li><b>${esc(r.name)}</b>${r.score?` — ${esc(r.score)}`:""} · ${pdfLink(r.c,r.page)}</li>`).join("")}</ul></details>` : "";
+  return `<div class="ch"><p class="title">${no}. ${esc(c.council)}</p><div class="meta"><a href="../${encodeURIComponent(c.pdf)}" target="_blank" rel="noopener">Mở PDF gốc</a></div>${spec}${genHtml}${notes}</div>`;
+}
+function showDetail(i){
+  const r = rows[i], q = $("q").value.trim();
+  openSugg(false);
+  const same = rows.filter(x => !x.general && (x.ns === r.ns || (r.issns.length && x.issns.some(v => r.issns.includes(v)))));
+  same.sort((a,b) => (a.i===r.i? -1 : b.i===r.i ? 1 : a.c-b.c));
+  $("status").textContent = "";
+  $("out").innerHTML = `<button class="btn back" id="back">← Quay lại kết quả</button>
+    <p class="detail-intro">“${esc(r.name)}” có trong danh mục của <b>${new Set(same.map(x=>x.c)).size} Hội đồng</b>.</p>` +
+    same.map(x => `<div class="card">${councilHead(x.c)}
+      <dl class="kv">
+        <dt>Tên tạp chí</dt><dd class="big">${esc(x.name)}</dd>
+        <dt>Mục, số thứ tự</dt><dd>${esc(x.section)}${x.tt?` · TT ${esc(x.tt)}`:""}</dd>
+        <dt>ISSN</dt><dd class="mono">${esc((x.issn||"—").replace(/; /g,"\n"))}</dd>
+        ${x.type?`<dt>Loại</dt><dd>${esc(x.type)}</dd>`:""}
+        <dt>Cơ quan xuất bản</dt><dd>${esc(x.pub)||"—"}</dd>
+        <dt>Điểm</dt><dd class="pts">${esc((x.score||"Theo quy định chung của Hội đồng").replace(/; /g,"\n"))}</dd>
+        ${x.other?`<dt>Thông tin khác</dt><dd>${esc(x.other)}</dd>`:""}
+        <dt>Nguồn</dt><dd>${pdfLink(x.c,x.page)} · ${esc(C[x.c].pdf)}</dd>
+      </dl></div>`).join("");
+  $("back").onclick = () => { renderList(q); $("q").focus(); };
+  window.scrollTo({top:0});
+}
+
+/* Sự kiện */
+let t;
+const run = () => { const q = search(); renderSugg(q); renderList(q); };
+$("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 120); });
+$("q").addEventListener("focus", () => { if ($("q").value.trim()) renderSugg($("q").value.trim()); });
+$("q").addEventListener("keydown", e => {
+  const open = $("sugg").classList.contains("open");
+  if (e.key==="ArrowDown"){ e.preventDefault(); if(!open) renderSugg($("q").value.trim()); setAct(act+1); }
+  else if (e.key==="ArrowUp"){ e.preventDefault(); setAct(act-1); }
+  else if (e.key==="Enter"){ if (open && act>=0) showDetail(current[act].r.i); else openSugg(false); }
+  else if (e.key==="Escape"){ e.preventDefault(); openSugg(false); }
+});
+$("sugg").addEventListener("mousedown", e => { const el = e.target.closest(".sg"); if (el){ e.preventDefault(); showDetail(current[+el.dataset.k].r.i); } });
+document.addEventListener("click", e => { if (!e.target.closest(".qbox")) openSugg(false); });
+$("out").addEventListener("click", e => {
+  const ex = e.target.closest("[data-ex]"); if (ex){ $("q").value = ex.dataset.ex; run(); $("q").focus(); return; }
+  const tr = e.target.closest("tr.click"); if (tr) showDetail(+tr.dataset.i);
+});
+$("out").addEventListener("keydown", e => { const tr = e.target.closest("tr.click"); if (tr && e.key==="Enter") showDetail(+tr.dataset.i); });
+["council","thr"].forEach(id => $(id).addEventListener("change", run));
+const p = new URLSearchParams(location.search).get("q"); if (p) $("q").value = p;
+run();
+})();
+</script>
+</body>
+</html>
